@@ -1,0 +1,38 @@
+{
+  "skill": "website-html-prototyper",
+  "recommended_threshold": 0.28,
+  "should_trigger": [
+    "根据已经确认的首页 Architecture Map 和完整 Segment Set 生成整页 HTML 设计稿",
+    "把这几个已经确认的模块 HTML 拼成一个完整页面并检查节奏",
+    "检查当前交互 HTML 的桌面、移动端、键盘、动效和 reduced-motion 问题",
+    "方向已经确认，请按 Segment 修正当前模块 HTML",
+    "把确认的模块设计和 Motion Intent 实现为一个可浏览的交互 HTML 原型",
+    "模块方案、内容和设计规范已确认，图片只是粗方向参考，直接生成整页 HTML 并细化视觉",
+    "当前模块 HTML 的间距、比例和卡片密度需要优化，主要布局保持",
+    "模块方案已确认但没有方向图，先做单一模块 HTML 设计稿",
+    "对这个完成的新首页执行独立视觉评审，目标 8 分且不能有 P1",
+    "自然走查这个 Tabs 和 Viewer，不要先告诉评审者预期路径",
+    "检查这个 Accordion 快速反向操作后是否残留中间状态"
+  ],
+  "should_not_trigger": [
+    "为首页规划 Architecture Map 并生成视觉方向图",
+    "重新设计这个看起来很普通的 How It Works 模块并决定为什么要动",
+    "整理页面内容框架和英文文案",
+    "创建网站 Design System 和 Style Board",
+    "把确认的 HTML 开发成 Elementor Widget 并规划 Controls"
+  ],
+  "near_neighbor": [
+    {
+      "text": "我只有页面文案，请先整理内容框架，不要做 HTML",
+      "family": "content_only"
+    },
+    {
+      "text": "页面内容已明确，但主要布局尚未确定，先整理模块设计方案，不要做 HTML",
+      "family": "unconfirmed_visual"
+    },
+    {
+      "text": "确认的 HTML 已有，请直接开发 Elementor Widget 和 Controls",
+      "family": "platform_implementation"
+    }
+  ]
+}

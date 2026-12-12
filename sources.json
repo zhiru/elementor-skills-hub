@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "Mekko-Digital/elementor-skills",
+    "commit": "07bc2bcc55db62e41e51ac97a59769a76aa67e59",
+    "folder": "mekko-digital"
+  },
+  {
+    "repo": "emersimeon/claude-elementor-kit",
+    "commit": "e2c15af37a0813413905e7a5517a2a2f164b7f61",
+    "folder": "emersimeon"
+  },
+  {
+    "repo": "abanoubkhaliil/Ak-Elementor-Studio",
+    "commit": "61692c869c9972fd936e00bc2c3d315ba7a6335c",
+    "folder": "abanoubkhaliil"
+  },
+  {
+    "repo": "mwender/elementor-mcp-skill",
+    "commit": "04b34d008891ef3ea403258fdf22c320a0a3e325",
+    "folder": "mwender"
+  },
+  {
+    "repo": "javen-wangjunren/elementor-website-skill",
+    "commit": "6d8f5513f065f713a42a83fc19e32fedde7be043",
+    "folder": "javen-wangjunren"
+  }
+]

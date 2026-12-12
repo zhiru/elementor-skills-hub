@@ -1,0 +1,189 @@
+# Elementor MCP — Quick Start
+
+A 3-step recipe for spinning up a new WordPress + Elementor build that Claude Code can drive end-to-end. Works for **Local-by-Flywheel** and **live hosts** alike.
+
+---
+
+## What this gives you
+
+After ~3 minutes of setup, Claude Code can:
+
+- Set Elementor global colors and typography (your design tokens)
+- Create pages, set them as the homepage
+- Build sections — containers, headings, images, buttons, tabs, forms, custom HTML
+- Edit existing pages, headers, footers
+- Read and modify any Elementor element by ID
+
+The MCP exposes ~75 Elementor tools. Claude loads schemas lazily as needed.
+
+---
+
+## Prerequisites
+
+**On your computer:**
+
+- [Claude Code](https://claude.ai/download)
+- [Local by Flywheel](https://localwp.com/) *(if running offline WordPress)*
+- [Git Bash](https://git-scm.com/download/win) *(Windows only — Mac/Linux already have what's needed)*
+
+**On the WordPress site:**
+
+- A working WordPress install *(local or live — both supported)*
+- An [Application Password](https://wordpress.org/documentation/article/application-passwords/) created from your user profile
+
+**Plugins + theme:**
+
+The setup wizard offers to install all the required plugins for you in step 6. If you'd rather install manually, here's what's needed:
+
+| | What it does |
+|---|---|
+| **Elementor (free)** *(required)* | Page builder |
+| **Hello Elementor** *(theme, required)* | Blank canvas |
+| **Ultimate Addons (UAE)** *(required)* | Site-wide headers/footers + free Nav Menu widget |
+| **Essential Addons (lite)** *(optional)* | Extra free widgets |
+| **Fluent Forms** *(optional)* | Real contact forms |
+| **MCP Adapter + MCP Tools for Elementor** *(automatic)* | Wizard installs these from GitHub for you |
+
+For a one-page reference of every plugin/file the kit touches, see [`WHATS_INSTALLED.md`](WHATS_INSTALLED.md).
+
+---
+
+## Step 1 — Run the setup wizard
+
+From inside your **project directory** (where you want the `.mcp.json` to live — typically the folder where your design files are):
+
+```bash
+bash ~/.claude/scripts/setup-elementor-mcp.sh
+```
+
+The wizard walks you through 8 steps:
+
+1. **Local vs live** — pick (1) for `~/Local Sites/...` or (2) for any live URL
+2. **Site URL** — for Local it auto-detects `<site-name>.local`; for live you paste the full URL
+3. **Connectivity probe** — confirms the WP REST API is reachable
+4. **Auth** — paste your username + Application Password
+   > ⚠️ **Critical gotcha:** the password's *name/label* is just a label. The username is your actual WP login (e.g. `admin`, not "ClaudeMCP"). The wizard will list public users if auth fails so you can find the right slug.
+5. **Plugin baseline report** — shows which baseline plugins/theme are already active
+6. **Auto-install offer** — if anything's missing, the wizard offers to install Elementor, Hello Elementor theme, UAE, and optionally Essential Addons + Fluent Forms from wordpress.org. Say yes for fresh demo sites; say no if you're using an existing site you don't want auto-modified.
+7. **MCP plugins install** — handles the GitHub-only zips:
+   - On Local: installs both via the bundled WP-CLI (auto-finds the per-site MySQL socket)
+   - On live: prints the two `.zip` paths and waits while you upload them via WP Admin → Plugins → Add New → Upload Plugin
+8. **`.mcp.json` written** to the current directory
+
+When it prints `✓ Setup complete`, you're 90% done.
+
+---
+
+## Step 2 — Restart Claude Code
+
+`.mcp.json` is only read at startup. So:
+
+1. **Quit** Claude Code (Cmd-Q for the app; Ctrl-C if running the CLI)
+2. **Reopen it inside this project directory**
+3. Claude Code will detect the new `.mcp.json` and ask you to **approve the `elementor` MCP server** — approve it.
+
+---
+
+## Step 3 — Tell Claude to build
+
+Just describe what you want. Examples:
+
+- *"Set up global colors from this CSS file and create a homepage"*
+- *"Build the hero section using the design in this project HTML mockup"*
+- *"Add a contact form section with a Fluent Forms shortcode"*
+- *"Show me the structure of page ID 11 and tell me what's wrong with the spacing"*
+
+Claude will auto-load the **`elementor-mcp` skill** (at `~/.claude/skills/elementor-mcp/SKILL.md`), which encodes all the conventions:
+
+- Flat parameter shape (don't wrap in `settings: {}`)
+- `flex_direction` / `flex_justify_content` / `flex_align_items` key names
+- `typography_typography: "custom"` to enable typography overrides
+- Italic emphasis via inline `<em>` in headings
+- When to use HTML widget vs native widgets (card grids, complex hover effects, content inside Tabs)
+- Header/footer flow via Header Footer Elementor (Free) vs Theme Builder (Pro)
+
+---
+
+## Where files live
+
+```
+~/.claude/
+├── skills/
+│   └── elementor-mcp/
+│       └── SKILL.md              ← Tells Claude how to use the MCP correctly
+└── scripts/
+    └── setup-elementor-mcp.sh    ← One-time setup wizard
+```
+
+In each project that uses the MCP:
+
+```
+<project>/
+└── .mcp.json                     ← Generated by the setup script
+```
+
+---
+
+## Common scenarios
+
+### "I'm starting a new client site from scratch"
+
+1. Spin up a new Local site, install plugins, switch to Hello Elementor
+2. Run `setup-elementor-mcp.sh` from the project folder where your design lives
+3. Restart Claude Code
+4. Tell it "use the Elementor MCP to build a page based on `<your-design-file>`"
+
+### "I have an existing live WordPress site and want to use Claude on it"
+
+1. From WP Admin: ensure Elementor + Hello Elementor + (optional) HFE/Fluent Forms are installed
+2. Create an Application Password in your profile
+3. Run the setup script, choose option 2 (live host)
+4. Upload the two MCP plugin zips via WP Admin when the script prompts you
+5. Restart Claude Code, approve the MCP
+
+### "I want to switch the MCP between two sites"
+
+Each project directory can have its own `.mcp.json`. Just `cd` to a different project before running the setup script — it writes to the current directory.
+
+### "Setup script failed — what now?"
+
+Common causes:
+
+- **Auth fails** — username is wrong. The script will list public users; pick the right slug.
+- **`Could not find MySQL socket`** — Local site isn't running. Open Local, click Start Site, re-run.
+- **Live host returns 403 from `/wp-json/`** — some hosts block non-browser User-Agents. Add the WP-CLI's IP to your security plugin's allowlist or temporarily disable the firewall.
+- **MCP namespace doesn't appear after install** — the elementor-mcp plugin requires Elementor v3.20+. Check the elementor-mcp activation row in WP Admin → Plugins for any error message.
+
+---
+
+## Lessons learned (the reasons this script exists)
+
+This setup looks simple in 7 steps because the script absorbed all the friction we hit the first time. If you're curious what's under the hood, see [`ELEMENTOR_MCP_LESSONS.md`](ELEMENTOR_MCP_LESSONS.md).
+
+---
+
+## What this approach is good at
+
+- **Section-by-section visual builds** of marketing pages — heroes, intros, listings grids, neighborhoods, stats, journal, contact
+- **Translating a designed HTML mockup** into Elementor — Claude reads your reference HTML/CSS and emits widget calls
+- **Iterating quickly** — "make the hero headline 20% smaller", "swap the burgundy for a navy", "remove the stats band"
+- **Bulk edits across pages** — "find all containers with padding 200px and change to 160px"
+
+## What it isn't
+
+- **Pixel-perfect HTML→Elementor compilation** — Elementor's flexbox container model is the ceiling; some layouts you'd write in 10 lines of CSS need 5 nested containers in Elementor
+- **A replacement for Elementor's visual editor** — for visual fine-tuning (drag handles, hover preview), the editor is still the best tool
+- **A way around Elementor Pro features** — Posts widget, Form widget, Theme Builder, Loop Grid, Sticky/Motion effects all remain Pro. The skill documents free workarounds.
+
+---
+
+## Next time you sit down to build
+
+```bash
+cd <new project directory>
+bash ~/.claude/scripts/setup-elementor-mcp.sh   # ~3 min
+# Restart Claude Code, approve the MCP
+# Tell Claude what you want to build
+```
+
+That's it.

@@ -1,0 +1,5 @@
+/skills/** text=auto eol=lf
+/tools/** text=auto eol=lf
+/tests/** text=auto eol=lf
+/*.md text eol=lf
+/upstream/** -text

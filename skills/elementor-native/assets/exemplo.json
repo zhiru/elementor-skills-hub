@@ -1,0 +1,97 @@
+{
+  "version": "0.4",
+  "title": "Exemplo editável • apresentação",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "f20a7d1",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "_title": "Apresentação",
+        "flex_direction": "column",
+        "content_width": "boxed",
+        "padding": {
+          "unit": "px",
+          "top": "64",
+          "bottom": "64",
+          "left": "24",
+          "right": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "4a1bc10",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Como trabalhamos",
+            "header_size": "h1"
+          },
+          "elements": [],
+          "isInner": false
+        },
+        {
+          "id": "4a1bc11",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p>Conheça as etapas do projeto e as pessoas responsáveis por cada entrega.</p>"
+          },
+          "elements": [],
+          "isInner": false
+        },
+        {
+          "id": "4a1bc12",
+          "elType": "widget",
+          "widgetType": "button",
+          "settings": {
+            "text": "Conhecer o processo",
+            "link": {
+              "url": "#processo",
+              "is_external": "",
+              "nofollow": ""
+            }
+          },
+          "elements": [],
+          "isInner": false
+        }
+      ]
+    },
+    {
+      "id": "f20a7d2",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "_title": "Processo",
+        "_element_id": "processo",
+        "flex_direction": "column"
+      },
+      "elements": [
+        {
+          "id": "cc16ac2",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Etapas do projeto",
+            "header_size": "h2"
+          },
+          "elements": [],
+          "isInner": false
+        },
+        {
+          "id": "cc16ac3",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p>Começamos ouvindo a equipe. Depois, montamos um protótipo e testamos a solução com quem vai usá-la.</p>"
+          },
+          "elements": [],
+          "isInner": false
+        }
+      ]
+    }
+  ]
+}

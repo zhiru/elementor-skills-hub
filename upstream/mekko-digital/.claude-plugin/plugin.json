@@ -1,0 +1,24 @@
+{
+  "name": "elementor-skills",
+  "version": "1.0.0",
+  "description": "Claude Code skills for building on Elementor (free + Pro) — scaffold custom widgets (classic Widget_Base and 4.0 Atomic_Widget_Base), register Pro Form submit actions, register dynamic tags, register Theme Builder locations, diagnose broken renders, answer free-vs-Pro questions, and deploy + verify extensions on a live/staging site via wp-cli or an MCP runtime. Verified against Elementor 3.x/4.0 and Elementor Pro 4.0.4 source.",
+  "author": {
+    "name": "Mekko Digital",
+    "url": "https://mekkodigital.com"
+  },
+  "homepage": "https://github.com/mekko-digital/elementor-skills",
+  "repository": "https://github.com/mekko-digital/elementor-skills",
+  "license": "MIT",
+  "keywords": [
+    "elementor",
+    "elementor-pro",
+    "wordpress",
+    "widget",
+    "atomic-widgets",
+    "theme-builder",
+    "dynamic-tags",
+    "forms",
+    "claude-code",
+    "claude-skill"
+  ]
+}

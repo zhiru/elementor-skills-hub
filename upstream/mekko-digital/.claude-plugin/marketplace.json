@@ -1,0 +1,26 @@
+{
+  "name": "elementor-skills-marketplace",
+  "description": "Marketplace hosting the elementor-skills plugin (Elementor + Elementor Pro authoring & debugging skills for Claude Code).",
+  "owner": {
+    "name": "Mekko Digital",
+    "url": "https://mekkodigital.com"
+  },
+  "plugins": [
+    {
+      "name": "elementor-skills",
+      "source": "./",
+      "description": "Seven lean skills for Elementor (free + Pro): custom widget scaffolding (classic + atomic 4.0), Pro form submit actions, dynamic tags, theme-builder locations, render-debug triage, free-vs-Pro lookup, and deploy+verify on a live site via wp-cli.",
+      "version": "1.0.0",
+      "category": "wordpress",
+      "tags": [
+        "elementor",
+        "elementor-pro",
+        "wordpress",
+        "widget",
+        "atomic-widgets",
+        "theme-builder",
+        "dynamic-tags"
+      ]
+    }
+  ]
+}

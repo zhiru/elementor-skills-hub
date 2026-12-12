@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elementor Nativo"
+  short_description: "Crie páginas editáveis com widgets nativos do Elementor"
+  default_prompt: "Use $elementor-native para transformar este layout em uma página editável no Elementor e validar os widgets."
