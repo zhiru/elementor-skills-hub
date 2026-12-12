@@ -1,6 +1,6 @@
 ---
 name: elementor-native
-description: Crie ou refatore páginas editáveis no Elementor e Elementor Pro a partir de briefing, HTML, imagem ou Figma. Use para escolher widgets nativos, configurar controles visuais, montar templates JSON, operar MCP compatível e verificar a edição no painel.
+description: Crie ou refatore páginas editáveis no Elementor e Elementor Pro a partir de briefing, HTML, imagem ou Figma. Use para escolher widgets nativos, configurar controles visuais, montar templates JSON, operar MCP compatível e verificar a edição no painel. Inclui diagnóstico de Agent Ready, SEO, AEO e GEO.
 ---
 
 # Elementor Nativo
@@ -27,6 +27,10 @@ A pessoa que mantém o site deve conseguir selecionar cada título, texto, foto 
 Execute `python scripts/auditar.py caminho/do/template.json --estrito` a partir desta pasta para detectar IDs repetidos, estruturas vazias e atalhos HTML. Revise cada ocorrência e documente exceções necessárias. O relatório é estrutural.
 
 Teste a edição e a renderização seguindo [a lista de revisão](references/revisao.md). Informe o que foi testado, os controles disponíveis, as dependências e o status da publicação. Publique somente dentro do escopo autorizado.
+
+## Agent Ready, SEO, AEO e GEO
+
+Ao auditar descoberta, publicação e respostas por IA, siga o [diagnóstico de acesso e conteúdo](references/agent-ready.md) ou a [versão em inglês](references/agent-ready.en.md). Compare a página pública com o relatório e os arquivos de descoberta usando `scripts/agent_ready.py`. Separe bloqueios de leitura, problemas de conteúdo e itens sem pontuação.
 
 ## Biblioteca especializada
 

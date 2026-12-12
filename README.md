@@ -32,6 +32,16 @@ Os guias de terceiros mantêm os idiomas originais. A documentação do reposit�
 | Planejar um site B2B e componentes reutilizáveis | [Fluxo de Javen](upstream/javen-wangjunren/README_EN.md) |
 | Validar edição e movimento | [Roteiro de revisão](skills/elementor-native/references/revisao.md) |
 
+## Agent Ready, SEO, AEO e GEO
+
+[Diagnóstico em português](skills/elementor-native/references/agent-ready.md) · [English](skills/elementor-native/references/agent-ready.en.md)
+
+Compare o relatório com o HTML, o sitemap e o llms.txt salvos localmente. Experimente o verificador offline com dados fictícios.
+
+```sh
+python skills/elementor-native/scripts/agent_ready.py --report skills/elementor-native/assets/agent-ready.example.json
+```
+
 ## Auditar uma exportação
 
 Com Python 3.10 ou superior, execute na raiz do clone. O exemplo usa dois containers, dois títulos, dois editores de texto e um botão.

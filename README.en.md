@@ -28,6 +28,16 @@ The ZIP exposes one skill. Its bundled references keep both guides named `elemen
 | Plan a B2B site | [Javen’s workflow](upstream/javen-wangjunren/README_EN.md) |
 | Test editability and animation | [Review checklist](GUIDE.en.md#verify-the-result) |
 
+## Agent Ready, SEO, AEO and GEO
+
+[English workflow](skills/elementor-native/references/agent-ready.en.md) · [Português (Brasil)](skills/elementor-native/references/agent-ready.md)
+
+Compare a scan with saved HTML, sitemap and llms.txt files. Try the offline checker with synthetic data.
+
+```sh
+python skills/elementor-native/scripts/agent_ready.py --report skills/elementor-native/assets/agent-ready.example.json
+```
+
 ## Audit an export
 
 Run this command from the cloned repository with Python 3.10 or later. The [example](skills/elementor-native/assets/exemplo.json) contains two containers, two headings, two text editors and a button.

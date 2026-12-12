@@ -1,0 +1,29 @@
+{
+  "report": {
+    "score": null,
+    "checks": [
+      {
+        "id": "json-ld",
+        "status": "partial",
+        "possible": 1,
+        "message": "HTTP 403"
+      },
+      {
+        "id": "sitemap",
+        "status": "fail",
+        "possible": 1
+      },
+      {
+        "id": "ard-catalog",
+        "status": "fail",
+        "possible": 0,
+        "scorable": false
+      },
+      {
+        "id": "content-no-js",
+        "status": "pass",
+        "possible": 1
+      }
+    ]
+  }
+}
