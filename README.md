@@ -1,5 +1,7 @@
 # Elementor Skills Hub
 
+**Português (Brasil)** · [English](README.en.md)
+
 **20 skills originais de 5 projetos e uma skill integrada em português para construir páginas editáveis no Elementor.**
 
 [Baixar a skill integrada](https://github.com/zhiru/elementor-skills-hub/releases/latest/download/elementor-native.zip) · [Explorar as 20 skills](CATALOGO.md) · [Abrir o guia principal](skills/elementor-native/SKILL.md) · [Ver créditos](CREDITOS.md)
@@ -13,6 +15,8 @@ A ideia é simples. Quem mantém o site precisa conseguir clicar em um título, 
 3. Inicie uma nova sessão. Confira se o arquivo principal está em `skills/elementor-native/SKILL.md`, sem duplicar o nome da pasta.
 
 O ZIP contém uma única entrada e os 20 guias como referências. Assim os dois guias com o nome `elementor-mcp` podem coexistir. O pacote não executa instaladores, instala plugins ou configura credenciais. A conexão com o site precisa estar disponível para edições remotas.
+
+Os guias de terceiros mantêm os idiomas originais. A documentação do repositório está disponível em português e inglês.
 
 ## Exemplo de pedido
 

@@ -1,5 +1,7 @@
 # Fontes e licenças
 
+**Português (Brasil)** · [English](CREDITS.en.md)
+
 O hub reúne cópias dos projetos abaixo nas versões fixadas em `sources.json`. Cada projeto conserva sua autoria e suas condições. As contribuições próprias do hub usam a licença MIT. Este é um projeto independente da Elementor.
 
 | Autor ou projeto | Origem e versão incluída | Aviso original |
